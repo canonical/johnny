@@ -1,0 +1,23 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+name: johnny
+summary: Ceph client integration test charm
+maintainer: Openstack Charmers <openstack-charmers@lists.ubuntu.com>
+description: |
+  Johnny is a narrowly scoped integration-test charm for exercising the
+  ceph-client and ceph-rgw-client relations provided by charms such as
+  MicroCeph.
+bases:
+  - name: ubuntu
+    channel: 24.04/stable
+tags:
+  - ceph
+  - storage
+  - testing
+
+requires:
+  ceph:
+    interface: ceph-client
+  ceph-rgw-ready:
+    interface: ceph-rgw-client
