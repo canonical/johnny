@@ -7,16 +7,51 @@ consumer of the following interfaces for testing purposes:
 
 - `ceph` (`ceph-client`)
 - `ceph-rgw-ready` (`ceph-rgw-client`)
+- `role-assignment` provider
 
 
 ## Behaviour
 
-Johnny currently does three things:
+Johnny currently does four things:
 
 1. requests a replicated Ceph pool when the broker becomes available
 2. reports `blocked` with `RGW is not ready` until the related app sets
    `ready=true` on the `ceph-rgw-ready` relation
 3. returns to `active` when the `ceph-rgw-ready` relation is removed
+4. provides `role-assignment` data. By default, the first 3 registered units on
+   each relation receive `control`, `storage`, and `gateway` roles plus
+   `workload-params={"flavors": ["rgw"]}`.
+
+## Role assignment configuration
+
+The default role assignment can be tuned with:
+
+```bash
+juju config johnny default-assignment-limit=3
+juju config johnny default-assignment-roles=control,storage,gateway
+juju config johnny default-assignment-workload-params='{"flavors": ["rgw"]}'
+```
+
+For explicit topology, set `role-assignments` to JSON:
+
+```json
+{
+  "units": {
+    "microceph/0": {
+      "roles": ["control", "storage", "gateway"],
+      "workload-params": {"flavors": ["rgw"]}
+    }
+  },
+  "machines": {
+    "0": {
+      "roles": ["control", "storage", "gateway"],
+      "workload-params": {
+        "microceph": {"flavors": ["rgw"]}
+      }
+    }
+  }
+}
+```
 
 ## Build locally
 

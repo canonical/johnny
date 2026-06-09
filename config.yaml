@@ -1,0 +1,50 @@
+# Copyright 2026 Canonical Ltd.
+# See LICENSE file for licensing details.
+
+options:
+  role-assignments:
+    type: string
+    default: ""
+    description: |
+      Optional JSON role-assignment topology. When empty, Johnny assigns the
+      default roles to the first default-assignment-limit units on each
+      role-assignment relation.
+
+      Supported topology format:
+        {
+          "units": {
+            "microceph/0": {
+              "roles": ["control", "storage", "gateway"],
+              "workload-params": {"flavors": ["rgw"]}
+            }
+          },
+          "machines": {
+            "0": {
+              "roles": ["control", "storage", "gateway"],
+              "workload-params": {
+                "microceph": {"flavors": ["rgw"]}
+              }
+            }
+          }
+        }
+
+      Unit-level roles replace machine-level roles. workload-params are shallow
+      merged with unit-level keys overriding machine-level keys. For
+      convenience, a direct mapping of unit names to assignment objects is also
+      accepted.
+  default-assignment-limit:
+    type: int
+    default: 3
+    description: |
+      Number of registered units per role-assignment relation that receive the
+      default role assignment when role-assignments is unset.
+  default-assignment-roles:
+    type: string
+    default: control,storage,gateway
+    description: |
+      Comma-separated roles assigned in default mode.
+  default-assignment-workload-params:
+    type: string
+    default: '{"flavors": ["rgw"]}'
+    description: |
+      JSON object published as workload-params in default mode.
