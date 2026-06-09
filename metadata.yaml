@@ -16,6 +16,10 @@ tags:
   - storage
   - testing
 
+provides:
+  role-assignment:
+    interface: role-assignment
+
 requires:
   ceph:
     interface: ceph-client

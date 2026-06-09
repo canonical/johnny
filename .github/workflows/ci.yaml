@@ -13,8 +13,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install charmcraft
-        run: sudo snap install charmcraft --classic
+      - name: Set up Charmcraft
+        uses: canonical/craft-actions/charmcraft/setup@main
+        with:
+          channel: latest/stable
 
       - name: Pack charm
         run: charmcraft pack -v
